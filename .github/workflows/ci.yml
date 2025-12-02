@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ['main', 'rzlab-redesign']
+  pull_request:
+    branches: ['main', 'rzlab-redesign']
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+      - run: npm install --legacy-peer-deps
+      - run: npm run lint
+      - run: npm run test -- --runInBand
+      - run: npm run build
+      - run: npm run lighthouse
+
+  deploy:
+    needs: quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          cache: 'npm'
+      - run: npm install --legacy-peer-deps
+      - name: Deploy preview to Netlify
+        uses: netlify/actions/cli@v4
+        with:
+          command: deploy --dir=dist --functions=netlify/functions --message="CI preview" --alias=preview-${{ github.run_number }}
+        env:
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID }}
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      - name: Deploy preview to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: .
+          alias-domains: preview-${{ github.run_number }}-rzlab.vercel.app

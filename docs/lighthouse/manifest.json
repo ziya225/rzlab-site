@@ -1,0 +1,14 @@
+[
+  {
+    "url": "http://localhost:50224/index.html",
+    "isRepresentativeRun": true,
+    "htmlPath": "/Users/mohdziya/Documents/WorkSpace/Projects/rzlab-site/docs/lighthouse/localhost-index_html-2025_12_01_14_09_25.report.html",
+    "jsonPath": "/Users/mohdziya/Documents/WorkSpace/Projects/rzlab-site/docs/lighthouse/localhost-index_html-2025_12_01_14_09_25.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 0.94,
+      "best-practices": 0.96,
+      "seo": 1
+    }
+  }
+]
